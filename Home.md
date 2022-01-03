@@ -1,1 +1,1 @@
-Welcome to the DTS-Complete-Streets wiki!
+Welcome to the DTS-Complete-Streets wiki
