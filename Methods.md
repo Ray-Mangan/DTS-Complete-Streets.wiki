@@ -16,17 +16,26 @@ The project analysis consisted of the following major steps. Some steps were per
 1. Convert 1986 ROW table to digital and load attributes to RCL. **(Manual)**
 
 2. Estimate ROW width in GIS (referred to as '2020 ROW Estimate') as the distance from parcel-to-parcel across the street centerline. Load attributes to RCL. **(Python Toolboxes)**
+
 3. Estimate on-street parking count using available GIS data. 
-**Note** - this data was not loaded to the final "Modal Composite" dataset as an attribute. **(Python Toolboxes)**
+    **Note** - this data was not loaded to the final "Modal Composite" dataset as an attribute. **(Python Toolboxes)**
 
 4. Load Pedestrian dataset attributes to RCL. Load Bike dataset attributes to RCL. (Jupyter)
-5. Load attributes from 2020 ROW Estimate, 1986 ROW table, and TransCAD 2020 to the RCL. **(Python Toolboxes) **
-**Note** - the process of loading TransCAD 2020 attributes to RCL necessitate the development of a modified spatial join workflow as the two datasets did not share geometry or attributes. This workflow, referred to as 'Custom Spatial Join' was used in different parts of the project to combine datasets with non-coincident geometry. Please see step 4b for mote details.
+
+5. Load attributes from 2020 ROW Estimate, 1986 ROW table, and TransCAD 2020 to the RCL. **(Python Toolboxes)**
+
+    **Note** - the process of loading TransCAD 2020 attributes to RCL necessitate the development of a modified spatial join workflow as the two datasets did not share geometry or attributes. This workflow, referred to as 'Custom Spatial Join' was used in different parts of the project to combine datasets with non-coincident geometry. Please see step 4b for mote details.
+
 7. Develop Modal Width calculations for all modal attributes assembled to the RCL. **(Jupyter)**
+
 8. Assign Complete Street Types to all street segments in RCL. Auto-assign using analysis logic. **(Jupyter)**
+
 9. Revise Complete Street Types. Review and revision of typologies by DTS and project team. **(Manual)**
+
 10. Develop and implement prioritization logic for Constrained Scenario. **(Jupyter)**
+
 11. Perform additional spatial analysis related to Land Value, Sea Level Rise, and Economic Justice metrics. **(Jupyter)**
+
 12. Create final summary metrics from Modal Composite Dataset. **(Jupyter)**
 
 
