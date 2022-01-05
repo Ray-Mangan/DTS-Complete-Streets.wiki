@@ -4,7 +4,7 @@ The primary need of the project was to either convert data and load it to the DP
 | Workflow Type    | Automation Level | Explanation                                                                                                                                            |
 | ---------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Manual           | None             | Automation routines were evaluated but deemed to be not worth developing. Workflow was conducted manually.\\                                           |
-| Python Toolboxes | Semi - Automated | Workflow uses custom Python Toolboxes. May consist of manual "QC" steps to validate outputs or select inputs to further analysis steps.                |
+| Python Toolboxes | Semi - Automated | Workflow uses custom Python Toolboxes. May consist of manual "QC" steps to validate outputs or select inputs to further analysis steps. **All tools are loaded to ROW_tools.tbx**               |
 | Jupyter Notebook | Fully Automated  | Workflow runs as a standalone python developed in a Jupyter notebook environment. Workflow is intended to be run one cell at a time, modify as needed. |
 
 *Note: For workflows utilizing Jupyter Notebooks, technical documentation is located in the analysis notebook itself, with only reference links in this wiki.*
