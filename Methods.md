@@ -4,7 +4,7 @@ The primary need of the project was to either convert data and load it to the DP
 | Workflow Type    | Automation Level | Explanation                                                                                                                                            |
 | ---------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Manual           | None             | Automation routines were evaluated but deemed to be not worth developing. Workflow was conducted manually.\\                                           |
-| Python Toolboxes | Semi - Automated | Workflow uses custom Python Toolboxes. May consist of manual "QC" steps to validate outputs or select inputs to further analysis steps. **All tools are loaded to ROW_tools.tbx**               |
+| Python Toolboxes | Semi/Fully Automated | Workflow uses custom Python Toolboxes. May consist of manual "QC" steps to validate outputs or select inputs to further analysis steps. **All tools are loaded to ROW_tools.tbx**               |
 | Jupyter Notebook | Fully Automated  | Workflow runs as a standalone python developed in a Jupyter notebook environment. Workflow is intended to be run one cell at a time, modify as needed. |
 
 *Note: For workflows utilizing Jupyter Notebooks, technical documentation is located in the analysis notebook itself, with only reference links in this wiki.*
@@ -90,7 +90,8 @@ Right of way was estimated as the distance between parcels that are separated by
 1. ROW is the distance between parcels that are separated by a road centerline.
 2. ROW is estimated as the min, max and average distance between parcels separated by a road centerline, along a road centerline segment.
 
-**Online Resources:** None
+**Online Resources:**
+https://github.com/Ray-Mangan/DTS-Complete-Streets/blob/main/ROW%20Tools.tbx
 
 **Method:** Python Toolboxes
 
@@ -212,7 +213,8 @@ Total on-street parking for the island was estimated for each road centerline se
 	6.	No parking zone within 50' of an intersection along an avenue, parkway or a boulevard and within 20' of an intersection along any other street type
 
 
-**Online Resources:** None
+**Online Resources:**
+https://github.com/Ray-Mangan/DTS-Complete-Streets/blob/main/ROW%20Tools.tbx
 
 **Method:** Python Toolboxes
 
@@ -282,39 +284,40 @@ https://github.com/Ray-Mangan/DTS-Complete-Streets/blob/main/DTS%20-%2004%20-%20
 (see jupyter notebook)
 
 # 04b - Modal Composite Development - Step 2
-Previously steps created a modal composite dataset with attributes from the Ped and Bike plans. The next phase was to incorporate Transcad information into the Modal Composite dataset. 
+Previously steps created a modal composite dataset with attributes from the Ped and Bike plans. The next phase was to incorporate TransCAD information into the Modal Composite dataset. 
 
 **Assumptions:** None
 
-**Online Resources:** None
+**Online Resources:**
+https://github.com/Ray-Mangan/DTS-Complete-Streets/blob/main/ROW%20Tools.tbx
 
-**Method:** Python Toolboxes
+**Method:** Python Toolboxes - "Custom Spatial Join" Script Tool
 
 
 ## Detail
 The traditional method to incorporate attributes (information) from one dataset to another is to use a Join. Joins in GIS can be done on a common key using traditional relational database methodology, or spatially using different tools based on spatial relationships. There must be a relationship between dataset rows or geometries for a join to be successful. 
 
-Joining the Transcad to Modal Composite datasets involved the following challenges:
-1.	There is no common field between the Transcad and Modal Composite datasets so they cannot be joined using traditional table joins or using the ArcGIS Pro Join Field tool.
-2.	The Transcad features are not spatially coincident with the Modal Composite features. This means that although both datasets model the same roads on the island of Honolulu, they do not have a shared geometry. Since they are not coincident, a simple spatial join is not enough to join attributes from one dataset to the other. While both datasets overlap and intersect, they do not do so consistently. This makes manual editing using snapping and other editing rules onerous, slow, and expensive. 
+Joining the TransCAD to Modal Composite datasets involved the following challenges:
+1.	There is no common field between the TransCADand Modal Composite datasets so they cannot be joined using traditional table joins or using the ArcGIS Pro Join Field tool.
+2.	The TransCAD features are not spatially coincident with the Modal Composite features. This means that although both datasets model the same roads on the island of Honolulu, they do not have a shared geometry. Since they are not coincident, a simple spatial join is not enough to join attributes from one dataset to the other. While both datasets overlap and intersect, they do not do so consistently. This makes manual editing using snapping and other editing rules onerous, slow, and expensive. 
 
-	In the example graphic below, the red line represents the Transcad 2000 data and the green line represents the modal composite data. Both lines are Kinau St. In this example, the lines are approximately 7’ apart.	
+	In the example graphic below, the red line represents the TransCAD 2000 data and the green line represents the modal composite data. Both lines are Kinau St. In this example, the lines are approximately 7’ apart.	
 ![alt text](https://raw.githubusercontent.com/Ray-Mangan/DTS-Complete-Streets/main/Documentation%20Images/Wiki/modal_04b_1.png)
-  3. Transcad features do not equate, in length, to Modal Composite features. This means that a Transcad feature may be longer, shorter or close to the same size. This prevents other simple spatial join operations, including Spatial Join, Near and Buffer from providing a quick and easy solution. It also causes ambiguity in the join between the two datasets. 
-	For example, in the following graphic, the red feature represents Keolu Dr and the green feature represents a Segment along Keolu Dr. Notice how the red line extends far beyond the Segment. When these two datasets are joined so that attributes from Transcad are transferred to the Segment, there is ambiguity as to which Segment should get those attributes since the lines do not match. 
+  3. TransCAD features do not equate, in length, to Modal Composite features. This means that a TransCAD feature may be longer, shorter or close to the same size. This prevents other simple spatial join operations, including Spatial Join, Near and Buffer from providing a quick and easy solution. It also causes ambiguity in the join between the two datasets. For example, in the following graphic, the red feature represents Keolu Dr and the green feature represents a Segment along Keolu Dr. Notice how the red line extends far beyond the Segment. When these two datasets are joined so that attributes from TransCAD are transferred to the Segment, there is ambiguity as to which Segment should get those attributes since the lines do not match. 
+    
 ![enter image description here](https://raw.githubusercontent.com/Ray-Mangan/DTS-Complete-Streets/main/Documentation%20Images/Wiki/modal_04b_2.png)
 
 	
-To successfully join the two datasets so that attributes from Transcad are transferred to road centerline segment geometries, the following process was created and executed as a python script tool in ArcGIS Pro:
-1.	Intersect the input transcad data w/the modal composite layer to create intersection points where the two datasets cross. Dissolve the output to remove any coincident intersection points.
+To successfully join the two datasets so that attributes from TransCAD are transferred to road centerline segment geometries, the following process was created and executed as a python script tool in ArcGIS Pro:
+1.	Intersect the input TransCAD data w/the modal composite layer to create intersection points where the two datasets cross. Dissolve the output to remove any coincident intersection points.
 2.	Intersect the modal composite layer with itself to create intersection where the dataset crosses itself. Again, dissolve the output to remove any coincident intersection points.
 3.	Combine the two datasets created in steps 1-2 into a single dataset.
 4.	Buffer, by 25’, the single dataset created in step 3 to create.
-5.	Erase, using the buffer generated in step 4, parts of segments from the modal composite dataset. This creates distance between the modal composite dataset and the Transcad data. This distance prevents subsequent spatial joins from picking up false positives around intersections. 
-6.	Buffer the Transcad data to create search shapes. The search shapes are used to select modal composite features. The buffer distance used in this step is an input to the model and is therefore configurable. 
+5.	Erase, using the buffer generated in step 4, parts of segments from the modal composite dataset. This creates distance between the modal composite dataset and the TransCAD data. This distance prevents subsequent spatial joins from picking up false positives around intersections. 
+6.	Buffer the TransCAD data to create search shapes. The search shapes are used to select modal composite features. The buffer distance used in this step is an input to the model and is therefore configurable. 
 ## Potential Improvements
 
-
+Further refinement of workflow to catch edge cases (small line segments). Develop & train machine learning model if warranted to assist with repeated future workflows.
 
 
 
