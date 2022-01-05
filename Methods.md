@@ -7,7 +7,7 @@ The primary need of the project was to either convert data and load it to the DP
 | Python Toolboxes | Semi - Automated | Workflow uses custom Python Toolboxes. May consist of manual "QC" steps to validate outputs or select inputs to further analysis steps.                |
 | Jupyter Notebook | Fully Automated  | Workflow runs as a standalone python developed in a Jupyter notebook environment. Workflow is intended to be run one cell at a time, modify as needed. |
 
-*Note that for workflows utilizing Jupyter Notebooks, technical documentation is located in the analysis notebook itself, with only reference links in this wiki.*
+*Note: For workflows utilizing Jupyter Notebooks, technical documentation is located in the analysis notebook itself, with only reference links in this wiki.*
 
 
 The project analysis consisted of the following major steps. Some steps were performed in parallel by different team members. As new methods were developed, some steps were revised.
@@ -17,14 +17,15 @@ The project analysis consisted of the following major steps. Some steps were per
 
 2. Estimate ROW width in GIS (referred to as '2020 ROW Estimate') as the distance from parcel-to-parcel across the street centerline. Load attributes to RCL. **(Python Toolboxes)**
 
-3. Estimate on-street parking count using available GIS data. 
-    **Note** - this data was not loaded to the final "Modal Composite" dataset as an attribute. **(Python Toolboxes)**
+3. Estimate on-street parking count using available GIS data. **(Python Toolboxes)**
+    
+    *Note: This data was not loaded to the final "Modal Composite" dataset as an attribute.* 
 
 4. Load Pedestrian dataset attributes to RCL. Load Bike dataset attributes to RCL. (Jupyter)
 
 5. Load attributes from 2020 ROW Estimate, 1986 ROW table, and TransCAD 2020 to the RCL. **(Python Toolboxes)**
-
-    **Note** - the process of loading TransCAD 2020 attributes to RCL necessitate the development of a modified spatial join workflow as the two datasets did not share geometry or attributes. This workflow, referred to as 'Custom Spatial Join' was used in different parts of the project to combine datasets with non-coincident geometry. Please see step 4b for mote details.
+    
+    *Note: The process of loading TransCAD 2020 attributes to RCL necessitate the development of a modified spatial join workflow as the two datasets did not share geometry or attributes. This workflow, referred to as 'Custom Spatial Join' was used in different parts of the project to combine datasets with non-coincident geometry. Please see step 4b for mote details.*
 
 7. Develop Modal Width calculations for all modal attributes assembled to the RCL. **(Jupyter)**
 
